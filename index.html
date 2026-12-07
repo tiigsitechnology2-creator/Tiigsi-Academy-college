@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a45"><title>TIIGSI Technology Academy | Student & Exam Management</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="assets/tiigsi-logo.webp" alt="TIIGSI Technology Academy logo">
+      <div><strong>TIIGSI TECHNOLOGY ACADEMY</strong><small>LEARN · EXPERIENCE · INNOVATE</small></div>
+    </div>
+    <div class="login-split">
+      <div class="login-welcome">
+        <div class="welcome-mark">T</div>
+        <p class="eyebrow">STUDENT & EXAM MANAGEMENT</p>
+        <h1>Welcome to<br>TIIGSI Academy</h1>
+        <p>Manage student registration and examination progress in one place.</p>
+        <div class="login-accent"></div>
+      </div>
+      <div class="login-panel">
+        <div id="loginChoices">
+          <h2>Welcome Back</h2><p class="muted">Choose your secure access area</p>
+          <form id="adminLoginForm" class="admin-login-form">
+            <div class="login-label">Admin Login</div>
+            <label>Email address<input id="adminEmail" type="email" autocomplete="username" placeholder="Enter admin email" required></label>
+            <label>Password<input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></label>
+            <button class="login-submit" type="submit">Admin Sign In <span>→</span></button>
+            <p id="loginError" class="login-error" aria-live="polite"></p>
+          </form>
+          <div class="teacher-divider"><span>OR CONTINUE AS TEACHER</span></div>
+          <div class="teacher-entry-list">
+            <button class="teacher-entry" type="button" data-teacher-entry="Ahmed Saki"><span class="teacher-avatar">AZ</span><span><b>Mr. Ahmed Zaky</b><small>Ahmed Saki · Teacher View</small></span><strong>→</strong></button>
+            <button class="teacher-entry" type="button" data-teacher-entry="Ustaad Yaasir"><span class="teacher-avatar">UY</span><span><b>Ustaad Yaasir</b><small>Teacher View</small></span><strong>→</strong></button>
+          </div>
+        </div>
+        <div id="teacherPortal" class="teacher-portal hidden">
+          <button type="button" id="teacherBack" class="login-back">← Back to Login</button>
+          <p class="eyebrow">TEACHER PORTAL · VIEW ONLY</p>
+          <h2 id="teacherPortalTitle">Teacher Students</h2>
+          <p class="muted">Only students assigned to this teacher are displayed.</p>
+          <input id="teacherSearch" class="teacher-search" type="search" placeholder="Search by student name or number…">
+          <div id="teacherSummary" class="teacher-summary"></div>
+          <div id="teacherStudentList" class="teacher-student-list"></div>
+          <p class="teacher-privacy">Read-only access. Student records and marks cannot be changed here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+\n<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><img src="assets/tiigsi-logo.webp" alt="TIIGSI logo"><div><b>TIIGSI</b><small>TECHNOLOGY ACADEMY</small></div></div>
+    <div class="side-label">MAIN MENU</div>
+    <nav id="nav">
+      <button class="nav-item active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-page="registration">＋ <span>Student Registration</span></button>
+      <button class="nav-item" data-page="students">♙ <span>Registered Students</span></button>
+      <button class="nav-item" data-page="exams">▤ <span>Exams & Marks</span></button>
+      <button class="nav-item" data-page="archive">▣ <span>Exams Archive</span></button>
+      <button class="nav-item" data-page="reports">▧ <span>Print Report Card</span></button>
+      <button class="nav-item" data-page="settings">⚙ <span>Settings & Backup</span></button>
+    </nav>
+    <div class="sidebar-foot">Learn · Experience · Innovate</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      <div class="crumb"><b>TIIGSI Technology Academy</b><span>/</span><span id="pageName">Dashboard</span></div>
+      <div class="top-actions"><div class="clock" id="clock"></div><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><button class="primary small" id="exportTop">Export Backup</button></div>
+    </header>
+    <section class="content">
+      <div class="page active" id="page-dashboard">
+        <div class="welcome"><div><p class="eyebrow">ACADEMY OVERVIEW</p><h1>Dashboard</h1><p class="muted">Welcome to your student and examination management system.</p></div><div class="today" id="today"></div></div>
+        <div class="stats" id="stats"></div>
+        <div class="dashboard-grid">
+          <div class="panel"><div class="panel-head"><div><h2>Study Shifts</h2><p class="muted">Student distribution by shift</p></div></div><div id="shiftStats" class="bar-list"></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Instructor Overview</h2><p class="muted">Assigned students</p></div></div><div id="teacherStats" class="teacher-list"></div></div>
+          <div class="panel wide"><div class="panel-head"><div><h2>Recent Students</h2><p class="muted">Latest registrations</p></div><button class="text-btn" data-go="students">View all →</button></div><div class="table-wrap"><table><thead><tr><th>No.</th><th>Student</th><th>Gender</th><th>Shift</th><th>Instructor(s)</th><th>Exam progress</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-registration">
+        <div class="page-title"><div><p class="eyebrow">STUDENT MANAGEMENT</p><h1>Student Registration</h1><p class="muted">Register a new student. The registration number is generated automatically.</p></div></div>
+        <form class="panel form-panel" id="studentForm">
+          <input type="hidden" id="editId">
+          <div class="form-heading"><span class="step">01</span><div><h2>Student information</h2><p class="muted">Complete all required fields below.</p></div><span class="auto-number" id="nextNumber">Student No. #1</span></div>
+          <div class="form-grid">
+            <label>Full Name (Four-part name)<input id="fullName" required maxlength="100" placeholder="Enter student's full name"></label>
+            <label>Gender<select id="gender" required><option value="">Select gender</option><option>Male</option><option>Female</option></select></label>
+            <label>Student Phone Number<input id="phone" required inputmode="tel" placeholder="+252 ..."></label>
+            <label>Parent / Guardian Phone<input id="parentPhone" required inputmode="tel" placeholder="+252 ..."></label>
+            <label>Registration Date<input id="regDate" type="date" required></label>
+            <label>Study Time<input id="studyTime" required placeholder="e.g. 8:00 AM – 10:00 AM"></label>
+            <label>Study Shift<select id="shift" required><option value="">Select shift</option><option>Morning</option><option>Afternoon</option><option>Night</option></select></label>
+            <fieldset class="teacher-field"><legend>Instructor(s) <small>Select one teacher only</small></legend><label class="check"><input type="radio" name="teacher" value="Ustaad Yaasir"> Ustaad Yaasir</label><label class="check"><input type="radio" name="teacher" value="Ahmed Saki"> Ahmed Saki</label></fieldset>
+          </div>
+          <div class="form-actions"><button type="reset" class="secondary" id="clearForm">Clear form</button><button class="primary" type="submit" id="saveStudent">Save Student</button></div>
+          <p class="form-note">Duplicate names or phone numbers are checked before saving.</p>
+        </form>
+      </div>
+
+      <div class="page" id="page-students">
+        <div class="page-title"><div><p class="eyebrow">STUDENT MANAGEMENT</p><h1>Registered Students</h1><p class="muted">Search, filter, edit or remove student records.</p></div><button class="primary" data-go="registration">＋ Add Student</button></div>
+        <div class="panel">
+          <div class="toolbar"><input id="studentSearch" class="search" placeholder="Search by name, phone or student number…"><select id="filterTeacher"><option value="">All instructors</option><option>Ustaad Yaasir</option><option>Ahmed Saki</option></select><select id="filterShift"><option value="">All shifts</option><option>Morning</option><option>Afternoon</option><option>Night</option></select><button class="secondary" id="clearFilters">Reset</button></div>
+          <div class="table-wrap"><table><thead><tr><th>No.</th><th>Student No.</th><th>Full Name</th><th>Gender</th><th>Phone</th><th>Parent Phone</th><th>Study Time</th><th>Shift</th><th>Instructor(s)</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div><div class="table-foot" id="studentCount"></div>
+        </div>
+      </div>
+
+      <div class="page" id="page-exams">
+        <div class="page-title"><div><p class="eyebrow">ASSESSMENT</p><h1>Exams & Marks Entry</h1><p class="muted">Enter one exam or several exams at a time. Save what you have entered and complete the remaining exams later.</p></div></div>
+        <div class="panel exam-panel">
+          <div class="toolbar"><label class="grow">Find student<input id="examStudentSearch" list="studentOptions" placeholder="Type student name or number…"><datalist id="studentOptions"></datalist></label><button class="primary" id="loadExamStudent">Load Student</button></div>
+          <div id="examStudentInfo" class="student-banner hidden"></div>
+          <form id="marksForm" class="hidden">
+            <div id="examInputs" class="exam-grid"></div>
+            <div class="result-preview" id="resultPreview">Enter marks to calculate total, average and grade.</div>
+            <div class="form-actions"><button class="secondary" type="button" id="resetMarks">Clear marks</button><button class="primary" type="submit">Save Entered Marks</button></div>
+          </form>
+          <div class="empty-state" id="examEmpty">Select a registered student. Missing exams will be highlighted in red; saved exams will be shown in green.</div>
+        </div>
+      </div>
+
+      <div class="page" id="page-archive">
+        <div class="page-title"><div><p class="eyebrow">ASSESSMENT HISTORY</p><h1>Exams Archive</h1><p class="muted">Saved examination records, organized by student and exam date.</p></div></div>
+        <div class="panel"><div class="toolbar"><input id="archiveSearch" class="search" placeholder="Search student name or student number…"><span class="muted" id="archiveCount"></span></div><div class="table-wrap"><table><thead><tr><th>Student No.</th><th>Student Name</th><th>Exam Date</th><th>Exams Entered</th><th>Remaining</th><th>Total / 800</th><th>Average</th><th>Grade</th><th>Status</th></tr></thead><tbody id="archiveRows"></tbody></table></div></div>
+        <p class="form-note">Each student's latest saved progress is shown here. Partial saves remain Incomplete until all 8 exams have marks.</p>
+      </div>
+
+      <div class="page" id="page-reports">
+        <div class="page-title"><div><p class="eyebrow">ACADEMIC REPORTS</p><h1>Print Report Card</h1><p class="muted">Find a student and print a clean A4 report card.</p></div></div>
+        <div class="panel"><div class="toolbar"><label class="grow">Search student<input id="reportSearch" list="reportOptions" placeholder="Search by student name or number…"></label><datalist id="reportOptions"></datalist><button class="primary" id="showReport">View Report</button></div><div id="reportArea" class="empty-state">Search and select a student to view their report card.</div></div>
+      </div>
+
+      <div class="page" id="page-settings">
+        <div class="page-title"><div><p class="eyebrow">SYSTEM PREFERENCES</p><h1>Settings & Backup</h1><p class="muted">Manage your local data and prepare online database connection.</p></div></div>
+        <div class="settings-grid">
+          <div class="panel"><h2>Data backup</h2><p class="muted">Export all student and exam records as a JSON backup file.</p><button class="primary" id="exportData">Download Backup</button><hr><label class="file-label">Restore from backup<input type="file" id="importData" accept=".json,application/json"></label><p class="form-note">Restoring replaces the current browser data. Export a backup first.</p></div>
+          <div class="panel"><h2>Data storage</h2><div class="notice"><b>Local storage is active</b><p>Records are saved in this browser on this device. To share live data between phones and computers, connect a Supabase project using the included setup files.</p></div><p class="muted">This package includes a database SQL schema and configuration template. Online sync is not active until your own Supabase URL and public anon key are added.</p></div>
+          <div class="panel"><h2>Academy identity</h2><img class="settings-logo" src="assets/tiigsi-logo.webp" alt="TIIGSI logo"><p><b>TIIGSI Technology Academy</b></p><p class="muted">Learn · Experience · Innovate</p><p class="muted">Primary colors: Navy Blue and Orange.</p></div>
+        </div>
+      </div>
+      <footer>© <span id="year"></span> TIIGSI Technology Academy · Learn · Experience · Innovate</footer>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
